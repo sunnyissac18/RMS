@@ -1,0 +1,135 @@
+{
+  "id": "job-portal",
+  "realm": "job-portal",
+  "enabled": true,
+  "registrationAllowed": true,
+  "registrationEmailAsUsername": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": true,
+  "sslRequired": "external",
+  "defaultRole": {
+    "name": "default-roles-job-portal",
+    "description": "Composite role assigning candidate to every new user",
+    "composite": true,
+    "composites": {
+      "realm": ["candidate"]
+    }
+  },
+  "roles": {
+    "realm": [
+      {
+        "name": "candidate",
+        "description": "Job seeker — can browse and apply for jobs"
+      },
+      {
+        "name": "recruiter",
+        "description": "Recruiter — can post and manage job listings"
+      },
+      {
+        "name": "admin",
+        "description": "Administrator — full system access"
+      },
+      {
+        "name": "default-roles-job-portal",
+        "description": "Composite default role",
+        "composite": true,
+        "composites": {
+          "realm": ["candidate"]
+        }
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "job-portal-frontend",
+      "name": "Job Portal Frontend",
+      "description": "Public SPA client using PKCE",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "implicitFlowEnabled": false,
+      "protocol": "openid-connect",
+      "redirectUris": [
+        "http://localhost:5173/*"
+      ],
+      "webOrigins": [
+        "http://localhost:5173"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:5173/*"
+      }
+    },
+    {
+      "clientId": "job-portal-backend",
+      "name": "Job Portal Backend",
+      "description": "Bearer-only resource server",
+      "enabled": true,
+      "bearerOnly": true,
+      "protocol": "openid-connect"
+    }
+  ],
+  "users": [
+    {
+      "username": "candidate1",
+      "email": "candidate1@jobportal.dev",
+      "firstName": "John",
+      "lastName": "Doe",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-job-portal",
+        "candidate"
+      ]
+    },
+    {
+      "username": "recruiter1",
+      "email": "recruiter1@jobportal.dev",
+      "firstName": "Jane",
+      "lastName": "Smith",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-job-portal",
+        "recruiter"
+      ]
+    },
+    {
+      "username": "admin1",
+      "email": "admin1@jobportal.dev",
+      "firstName": "Admin",
+      "lastName": "User",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-job-portal",
+        "admin"
+      ]
+    }
+  ]
+}
